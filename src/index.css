@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  --color-ink: #0e1a17;
+  --color-ink-deep: #08110e;
+  --color-chamber: #152621;
+  --color-sub: #384a44;
+  --color-plaster: #f4f5f0;
+  --color-ash: #e5e8e2;
+  --color-citron: #c9f31d;
+  --color-citron-hover: #d8fb47;
+  --color-emerald: #11573b;
+  --color-rule: #c3ccc6;
+  --color-dark-muted: #b8cbc3;
+
+  --font-display: 'Bricolage Grotesque', 'Arial', sans-serif;
+  --font-sans: 'Golos Text', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}

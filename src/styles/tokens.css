@@ -1,0 +1,429 @@
+/* Obsidian & Citron Gallery Monograph token system */
+:root {
+  --ink: #0e1a17;
+  --ink-deep: #08110e;
+  --chamber: #152621;
+  --chamber-elevated: #1c322b;
+  --sub: #384a44;
+  --plaster: #f4f5f0;
+  --ash: #e5e8e2;
+  --white: #ffffff;
+  --citron: #c9f31d;
+  --citron-hover: #d8fb47;
+  --emerald: #11573b;
+  --emerald-hover: #0c422c;
+  --error-ink: #b42318;
+
+  --rule: #c3ccc6;
+  --border-card: #9aa79f;
+  --border-input: #6e7d76;
+  --dark-muted: #b8cbc3;
+  --dark-rule: rgba(244, 245, 240, 0.2);
+  --dark-rule-strong: rgba(244, 245, 240, 0.42);
+
+  --font-display: 'Bricolage Grotesque', 'Arial', sans-serif;
+  --font-sans: 'Golos Text', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --edge: clamp(20px, 5vw, 84px);
+  --header-h: 78px;
+  --block-space: clamp(64px, 7vw, 116px);
+  --compact-space: clamp(52px, 5.4vw, 92px);
+  --ease-out-expo: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  background-color: var(--plaster);
+  color: var(--ink);
+  scrollbar-color: #6e7d76 var(--ash);
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.56;
+  color: var(--ink);
+  background-color: var(--plaster);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  caret-color: var(--emerald);
+}
+
+.surface-dark {
+  caret-color: var(--citron);
+}
+
+::selection {
+  background-color: var(--citron);
+  color: var(--ink-deep);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ash);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #61736b;
+  border: 2px solid var(--ash);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink);
+}
+
+/* Native interactive affordances (Antislop R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Visible high-contrast focus indicator (Antislop R-32) */
+:focus-visible {
+  outline: 3px solid var(--emerald);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--plaster);
+}
+
+.surface-dark :focus-visible {
+  outline: 3px solid var(--citron);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
+/* Layout container */
+.wrap {
+  width: min(100% - 2 * var(--edge), 1400px);
+  margin-inline: auto;
+}
+
+.block-space {
+  padding-block: var(--block-space);
+}
+
+.compact-space {
+  padding-block: var(--compact-space);
+}
+
+/* Display typography scale (Bricolage Grotesque, capped at 6rem, floor -0.04em) */
+.display-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 5.8vw, 90px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.display-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.1vw, 64px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.display-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.display-stage {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.4vw, 84px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.tabular-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary Electric Citron action button (AAA 14.2:1 contrast with obsidian ink) */
+.btn-citron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background-color: var(--citron);
+  color: var(--ink-deep);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.btn-citron:hover {
+  background-color: var(--citron-hover);
+}
+
+.btn-citron:active {
+  transform: translateY(1px);
+}
+
+.surface-dark .btn-citron {
+  border-color: var(--citron);
+}
+
+.btn-citron-lg {
+  min-height: 56px;
+  padding: 14px 28px;
+  font-size: 17px;
+}
+
+/* Secondary dark solid action (used in header & light surfaces) */
+.btn-obsidian {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background-color: var(--ink);
+  color: var(--plaster);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.btn-obsidian:hover {
+  background-color: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.btn-obsidian:active {
+  transform: translateY(1px);
+}
+
+/* Underlined editorial text link */
+.link-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: text-underline-offset 0.18s ease, color 0.18s ease;
+}
+
+.link-editorial:hover {
+  text-underline-offset: 3px;
+}
+
+/* Unified segmented indicator rail (raised from challenger-drum discipline) */
+.index-rail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+  background-color: var(--white);
+}
+
+.index-rail button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.index-rail button[aria-pressed='true'] {
+  background-color: var(--ink);
+  color: var(--plaster);
+}
+
+.index-rail button[aria-pressed='false']:hover {
+  background-color: var(--ash);
+}
+
+.surface-dark .index-rail {
+  border-color: var(--dark-rule-strong);
+  background-color: var(--chamber);
+}
+
+.surface-dark .index-rail button {
+  color: var(--dark-muted);
+}
+
+.surface-dark .index-rail button[aria-pressed='true'] {
+  background-color: var(--citron);
+  color: var(--ink-deep);
+}
+
+.surface-dark .index-rail button[aria-pressed='false']:hover {
+  background-color: rgba(244, 245, 240, 0.08);
+  color: var(--plaster);
+}
+
+@media (max-width: 480px) {
+  .index-rail {
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .index-rail button {
+    padding: 8px 11px;
+    font-size: 13.5px;
+  }
+}
+
+/* Masked hero line rise (Mossline) */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.line-rise {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: heroLineRise 0.85s var(--ease-out-expo) forwards;
+}
+
+.line-rise-delay {
+  animation-delay: 0.09s;
+}
+
+@keyframes heroLineRise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Rising folio sheet transition over cinematic scroll stage (retained!) */
+.rising-sheet {
+  position: relative;
+  z-index: 6;
+  margin-top: -12vh;
+  border-radius: 20px 20px 0 0;
+  border-top: 2px solid var(--ink);
+  box-shadow: 0 -24px 56px rgba(8, 17, 14, 0.32);
+}
+
+@media (max-width: 959px) {
+  .rising-sheet {
+    margin-top: 0;
+    border-radius: 0;
+    border-top: 1px solid var(--rule);
+    box-shadow: none;
+  }
+}
+
+/* Native <details> summary marker reset + rotating plus icon */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] > summary .details-plus {
+  transform: rotate(45deg);
+}
+
+.details-plus {
+  transition: transform 0.22s var(--ease-out-expo);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background-color: var(--ink);
+  color: var(--citron);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .line-rise {
+    transform: none;
+    animation: none;
+  }
+
+  .rising-sheet {
+    margin-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

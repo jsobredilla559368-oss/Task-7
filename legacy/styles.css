@@ -1216,7 +1216,8 @@ footer p {
     border-bottom: 1.5px solid var(--black);
   }
   .project-card--featured .project-body { padding: 28px 28px 24px; }
-  .project-card:last-child { border-bottom: none; }
+  .projects-grid .project-card:last-child,
+  .projects-grid .project-card:not(.project-card--featured):last-child { border-bottom: none; }
   .project-card:hover { transform: none; box-shadow: none; outline: none; }
   .clients-grid { grid-template-columns: 1fr; }
   .client-card { border-right: none; border-bottom: 1.5px solid var(--black); }
