@@ -119,6 +119,12 @@ textarea:disabled {
   box-shadow: 0 0 0 6px var(--ink);
 }
 
+.surface-light :focus-visible {
+  outline: 3px solid var(--emerald);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--plaster);
+}
+
 /* Layout container */
 .wrap {
   width: min(100% - 2 * var(--edge), 1400px);

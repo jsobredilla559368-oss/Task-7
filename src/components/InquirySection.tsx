@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, EnvelopeSimple } from '@phosphor-icons/react';
+import {
+  ArrowUpRight,
+  Check,
+  CheckCircle,
+  CircleNotch,
+  Copy,
+  EnvelopeSimple,
+  PaperPlaneRight,
+} from '@phosphor-icons/react';
 import { PROFILE, type InquiryTopic } from '../data/portfolio';
 
 interface InquirySectionProps {
@@ -14,12 +22,18 @@ interface FormErrors {
   details?: string;
 }
 
+type SubmitPhase = 'idle' | 'submitting' | 'sent' | 'preview';
+
 const TOPICS: InquiryTopic[] = [
   'Freelance website build',
   'Full-time developer role',
   'Full-stack web application',
   'UI redesign or consultation',
 ];
+
+const WEB3FORMS_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? '').trim();
+const FORMSPREE_ENDPOINT = (import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '').trim();
+const HAS_DIRECT_DELIVERY = Boolean(WEB3FORMS_KEY || FORMSPREE_ENDPOINT);
 
 export function InquirySection({
   selectedTopic,
@@ -30,8 +44,10 @@ export function InquirySection({
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState<InquiryTopic>(selectedTopic);
   const [details, setDetails] = useState('');
+  const [botcheck, setBotcheck] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [previewReady, setPreviewReady] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [phase, setPhase] = useState<SubmitPhase>('idle');
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
   const [emailCopyStatus, setEmailCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
@@ -43,13 +59,13 @@ export function InquirySection({
 
   useEffect(() => {
     setTopic(selectedTopic);
-    setPreviewReady(false);
+    if (phase === 'preview') setPhase('idle');
   }, [selectedTopic]);
 
   useEffect(() => {
     if (!prefillNote) return;
     setDetails((prev) => (prev.includes(prefillNote) ? prev : prefillNote));
-    setPreviewReady(false);
+    if (phase === 'preview' || phase === 'sent') setPhase('idle');
   }, [prefillNote]);
 
   useEffect(() => {
@@ -75,22 +91,6 @@ export function InquirySection({
     return next;
   };
 
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    const nextErrors = validate();
-    setErrors(nextErrors);
-
-    if (Object.keys(nextErrors).length > 0) {
-      if (nextErrors.name) nameInputRef.current?.focus();
-      else if (nextErrors.email) emailInputRef.current?.focus();
-      else if (nextErrors.details) detailsInputRef.current?.focus();
-      return;
-    }
-
-    setCopyStatus('idle');
-    setPreviewReady(true);
-  };
-
   const composedSubject = `${topic} from ${name.trim()}`;
   const composedBody = [
     `Hi Isaac,`,
@@ -106,6 +106,117 @@ export function InquirySection({
   const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
     composedSubject,
   )}&body=${encodeURIComponent(composedBody)}`;
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (phase === 'submitting') return;
+
+    // Silent honeypot trap for automated spam bots
+    if (botcheck.trim().length > 0) {
+      setPhase('sent');
+      return;
+    }
+
+    const nextErrors = validate();
+    setErrors(nextErrors);
+    setSubmitError(null);
+
+    if (Object.keys(nextErrors).length > 0) {
+      if (nextErrors.name) nameInputRef.current?.focus();
+      else if (nextErrors.email) emailInputRef.current?.focus();
+      else if (nextErrors.details) detailsInputRef.current?.focus();
+      return;
+    }
+
+    setCopyStatus('idle');
+
+    // If no endpoint key is configured yet, use honest preview + mailto/copy flow
+    if (!HAS_DIRECT_DELIVERY) {
+      setPhase('preview');
+      return;
+    }
+
+    setPhase('submitting');
+
+    try {
+      if (WEB3FORMS_KEY) {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: composedSubject,
+            from_name: name.trim(),
+            replyto: email.trim(),
+            name: name.trim(),
+            email: email.trim(),
+            inquiry_type: topic,
+            message: details.trim(),
+            botcheck: false,
+          }),
+        });
+
+        const payload = (await response.json().catch(() => null)) as
+          | { success?: boolean; message?: string }
+          | null;
+
+        if (!response.ok || !payload?.success) {
+          throw new Error(
+            payload?.message || 'The mail service could not accept your inquiry right now.',
+          );
+        }
+      } else if (FORMSPREE_ENDPOINT) {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            topic,
+            message: details.trim(),
+            _subject: composedSubject,
+          }),
+        });
+
+        if (!response.ok) {
+          const payload = (await response.json().catch(() => null)) as
+            | { error?: string }
+            | null;
+          throw new Error(
+            payload?.error || 'The mail service could not accept your inquiry right now.',
+          );
+        }
+      }
+
+      setPhase('sent');
+    } catch (err) {
+      const reason =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Network error while sending your inquiry.';
+      setSubmitError(
+        `${reason} You can try again, open your email app directly, or copy the brief below.`,
+      );
+      setPhase('idle');
+    }
+  };
+
+  const handleReset = () => {
+    setName('');
+    setEmail('');
+    setDetails('');
+    setErrors({});
+    setSubmitError(null);
+    setCopyStatus('idle');
+    setPhase('idle');
+    requestAnimationFrame(() => nameInputRef.current?.focus());
+  };
 
   const handleCopyBrief = async () => {
     try {
@@ -126,6 +237,8 @@ export function InquirySection({
       setEmailCopyStatus('error');
     }
   };
+
+  const isBusy = phase === 'submitting';
 
   return (
     <section
@@ -190,11 +303,54 @@ export function InquirySection({
           </div>
         </div>
 
-        {/* Right: Cool Gallery Plaster 2-Step Inquiry Composer */}
-        <div className="rounded-[8px] bg-[var(--plaster)] text-[var(--ink)] p-6 sm:p-9 border border-white/15">
-          {!previewReady ? (
-            <form onSubmit={handleSubmit} noValidate>
+        {/* Right: Cool Gallery Plaster Inquiry Card (surface-light restores Deep Emerald focus ring) */}
+        <div className="surface-light rounded-[8px] bg-[var(--plaster)] text-[var(--ink)] p-6 sm:p-9 border border-white/15">
+          {(phase === 'idle' || phase === 'submitting') && (
+            <form onSubmit={handleSubmit} noValidate aria-busy={isBusy}>
+              {/* Invisible anti-spam honeypot */}
+              <input
+                type="text"
+                name="botcheck"
+                value={botcheck}
+                onChange={(event) => setBotcheck(event.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               <div className="space-y-5">
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="p-4 rounded-[6px] bg-white border-2 border-[var(--error-ink)] text-[var(--ink)]"
+                  >
+                    <p className="text-[14px] font-bold text-[var(--error-ink)] m-0">
+                      ! Delivery failed
+                    </p>
+                    <p className="mt-1 text-[14px] leading-[1.5] text-[var(--sub)] m-0">
+                      {submitError}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-3">
+                      <a
+                        href={mailtoHref}
+                        className="link-editorial text-[var(--ink)] hover:text-[var(--emerald)] text-[14px]"
+                      >
+                        <EnvelopeSimple size={16} weight="bold" aria-hidden="true" />
+                        <span>Open in email app</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyBrief}
+                        className="link-editorial text-[var(--ink)] hover:text-[var(--emerald)] text-[14px]"
+                      >
+                        <Copy size={16} weight="bold" aria-hidden="true" />
+                        <span>{copyStatus === 'copied' ? 'Brief copied' : 'Copy brief'}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 <div>
                   <label htmlFor="inq-name" className="block text-[15px] font-bold text-[var(--ink)] mb-1.5">
                     Name
@@ -205,6 +361,7 @@ export function InquirySection({
                     type="text"
                     autoComplete="name"
                     placeholder="Your name"
+                    disabled={isBusy}
                     value={name}
                     onChange={(event) => {
                       setName(event.target.value);
@@ -239,6 +396,7 @@ export function InquirySection({
                     type="email"
                     autoComplete="email"
                     placeholder="you@example.com"
+                    disabled={isBusy}
                     value={email}
                     onChange={(event) => {
                       setEmail(event.target.value);
@@ -269,6 +427,7 @@ export function InquirySection({
                   </label>
                   <select
                     id="inq-topic"
+                    disabled={isBusy}
                     value={topic}
                     onChange={(event) => setTopic(event.target.value as InquiryTopic)}
                     className="w-full min-h-[48px] px-3.5 rounded-[5px] bg-white text-[16px] text-[var(--ink)] border border-[var(--border-input)]"
@@ -289,6 +448,7 @@ export function InquirySection({
                     ref={detailsInputRef}
                     id="inq-details"
                     rows={4}
+                    disabled={isBusy}
                     placeholder="Share your website goals, target timeline, or the role you are hiring for..."
                     value={details}
                     onChange={(event) => {
@@ -314,17 +474,75 @@ export function InquirySection({
                   )}
                 </div>
 
-                <button type="submit" className="btn-citron w-full min-h-[54px] text-[16.5px]">
-                  Review my inquiry
+                <button
+                  type="submit"
+                  disabled={isBusy}
+                  className="btn-citron w-full min-h-[54px] text-[16.5px]"
+                >
+                  {isBusy ? (
+                    <>
+                      <CircleNotch size={18} weight="bold" aria-hidden="true" className="animate-spin" />
+                      <span>Sending inquiry...</span>
+                    </>
+                  ) : HAS_DIRECT_DELIVERY ? (
+                    <>
+                      <PaperPlaneRight size={18} weight="bold" aria-hidden="true" />
+                      <span>Send inquiry</span>
+                    </>
+                  ) : (
+                    <span>Review my inquiry</span>
+                  )}
                 </button>
 
                 <p className="text-[13px] leading-[1.45] text-[var(--sub)] m-0">
-                  Preview your formatted brief before sending. Nothing is stored on a third-party
-                  server.
+                  {HAS_DIRECT_DELIVERY
+                    ? `Sends directly to ${PROFILE.email}. You will see instant confirmation here.`
+                    : 'Preview your formatted brief before sending via your email app or clipboard.'}
                 </p>
               </div>
             </form>
-          ) : (
+          )}
+
+          {phase === 'sent' && (
+            <div aria-live="polite">
+              <h3 className="display-h3 text-[var(--ink)] flex items-center gap-2.5 m-0">
+                <CheckCircle
+                  size={28}
+                  weight="fill"
+                  aria-hidden="true"
+                  className="shrink-0 text-[var(--emerald)]"
+                />
+                <span>Inquiry sent.</span>
+              </h3>
+              <p className="mt-2 text-[15.5px] leading-[1.56] text-[var(--sub)] m-0">
+                Your message was sent directly to {PROFILE.email}. I will reply to{' '}
+                <strong className="text-[var(--ink)]">{email.trim()}</strong> with next steps.
+              </p>
+
+              <div className="mt-5 p-4 rounded-[6px] bg-[var(--ash)] border border-[var(--border-card)] text-[14px] leading-[1.55] text-[var(--ink)]">
+                <p className="font-bold m-0">{topic}</p>
+                <p className="mt-1.5 text-[var(--sub)] whitespace-pre-wrap break-words m-0">
+                  {details.trim()}
+                </p>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <button type="button" onClick={handleReset} className="btn-obsidian">
+                  Send another inquiry
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyBrief}
+                  className="link-editorial text-[var(--ink)] hover:text-[var(--emerald)] text-[14.5px]"
+                >
+                  <Copy size={16} weight="bold" aria-hidden="true" />
+                  <span>{copyStatus === 'copied' ? 'Copy saved' : 'Copy a record'}</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {phase === 'preview' && (
             <div aria-live="polite">
               <h3 className="display-h3 text-[var(--ink)] m-0">Your inquiry is ready.</h3>
               <p className="mt-2 text-[15px] text-[var(--sub)] m-0">
@@ -367,7 +585,7 @@ export function InquirySection({
 
               <button
                 type="button"
-                onClick={() => setPreviewReady(false)}
+                onClick={() => setPhase('idle')}
                 className="mt-4 link-editorial text-[var(--ink)] hover:text-[var(--emerald)] text-[14.5px]"
               >
                 Edit details

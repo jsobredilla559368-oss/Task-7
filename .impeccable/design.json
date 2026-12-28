@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T15:54:00Z",
+  "title": "Design System: Isaac Sobredilla Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "obsidian-pine": {
+        "role": "neutral",
+        "displayName": "Obsidian Pine",
+        "canonical": "#0e1a17",
+        "tonalRamp": [
+          "#050b09",
+          "#08110e",
+          "#0e1a17",
+          "#152621",
+          "#233c34",
+          "#456358",
+          "#88a399",
+          "#dbe6e1"
+        ]
+      },
+      "obsidian-deep": {
+        "role": "neutral",
+        "displayName": "Obsidian Deep",
+        "canonical": "#08110e",
+        "tonalRamp": [
+          "#030706",
+          "#08110e",
+          "#101e1a",
+          "#1c2e28",
+          "#314740",
+          "#587169",
+          "#98aea7",
+          "#e2eae7"
+        ]
+      },
+      "chamber-pine": {
+        "role": "neutral",
+        "displayName": "Chamber Pine",
+        "canonical": "#152621",
+        "tonalRamp": [
+          "#070e0c",
+          "#0f1c18",
+          "#152621",
+          "#203831",
+          "#33544a",
+          "#5c7d73",
+          "#9cb6ae",
+          "#e3edea"
+        ]
+      },
+      "secondary-ink": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#384a44",
+        "tonalRamp": [
+          "#111917",
+          "#1e2a26",
+          "#2c3b36",
+          "#384a44",
+          "#546962",
+          "#7c9189",
+          "#b3c2bc",
+          "#e9efed"
+        ]
+      },
+      "gallery-plaster": {
+        "role": "neutral",
+        "displayName": "Gallery Plaster",
+        "canonical": "#f4f5f0",
+        "tonalRamp": [
+          "#1f211d",
+          "#3a3d37",
+          "#5c6057",
+          "#85897f",
+          "#b0b4aa",
+          "#d4d7cf",
+          "#eaECE6",
+          "#f4f5f0"
+        ]
+      },
+      "cast-ash": {
+        "role": "neutral",
+        "displayName": "Cast Ash",
+        "canonical": "#e5e8e2",
+        "tonalRamp": [
+          "#1c201b",
+          "#353b34",
+          "#555d53",
+          "#7b8479",
+          "#a3aca1",
+          "#c7cec5",
+          "#dce0da",
+          "#e5e8e2"
+        ]
+      },
+      "specimen-white": {
+        "role": "neutral",
+        "displayName": "Specimen White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#666666",
+          "#8f8f8f",
+          "#b8b8b8",
+          "#d9d9d9",
+          "#f2f2f2",
+          "#ffffff"
+        ]
+      },
+      "electric-citron": {
+        "role": "primary",
+        "displayName": "Electric Citron",
+        "canonical": "#c9f31d",
+        "tonalRamp": [
+          "#202b03",
+          "#3e5406",
+          "#64860a",
+          "#8fb810",
+          "#b2df17",
+          "#c9f31d",
+          "#dff96a",
+          "#f4fec2"
+        ]
+      },
+      "electric-citron-hover": {
+        "role": "primary",
+        "displayName": "Electric Citron Hover",
+        "canonical": "#d8fb47",
+        "tonalRamp": [
+          "#242e05",
+          "#445a09",
+          "#6e8e11",
+          "#9bc21d",
+          "#bfe432",
+          "#d8fb47",
+          "#e8fd8a",
+          "#f7fecf"
+        ]
+      },
+      "deep-emerald": {
+        "role": "primary",
+        "displayName": "Deep Emerald",
+        "canonical": "#11573b",
+        "tonalRamp": [
+          "#051d13",
+          "#0a3322",
+          "#11573b",
+          "#1a7551",
+          "#2c966c",
+          "#58b68f",
+          "#99d4ba",
+          "#dcf2e8"
+        ]
+      },
+      "deep-emerald-hover": {
+        "role": "primary",
+        "displayName": "Deep Emerald Hover",
+        "canonical": "#0c422c",
+        "tonalRamp": [
+          "#04170f",
+          "#08291b",
+          "#0c422c",
+          "#156041",
+          "#24825c",
+          "#4ea682",
+          "#8fc9b0",
+          "#d7eee4"
+        ]
+      },
+      "error-crimson": {
+        "role": "neutral",
+        "displayName": "Error Crimson",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#2d0906",
+          "#58110c",
+          "#861a12",
+          "#b42318",
+          "#d4453a",
+          "#e4786f",
+          "#f2b2ad",
+          "#fce4e2"
+        ]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#c3ccc6",
+        "tonalRamp": [
+          "#1c211e",
+          "#373f3a",
+          "#58635c",
+          "#7d8a82",
+          "#a2aea7",
+          "#c3ccc6",
+          "#dde3df",
+          "#f1f4f2"
+        ]
+      },
+      "border-card": {
+        "role": "neutral",
+        "displayName": "Border Card",
+        "canonical": "#9aa79f",
+        "tonalRamp": [
+          "#191f1c",
+          "#323c37",
+          "#505d56",
+          "#74837b",
+          "#9aa79f",
+          "#bcc6c0",
+          "#dae0dc",
+          "#eff2f0"
+        ]
+      },
+      "border-input": {
+        "role": "neutral",
+        "displayName": "Border Input",
+        "canonical": "#6e7d76",
+        "tonalRamp": [
+          "#151b18",
+          "#2a342f",
+          "#45534c",
+          "#6e7d76",
+          "#8d9c95",
+          "#b1bdb7",
+          "#d3dcd8",
+          "#edf1ef"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted",
+        "canonical": "#b8cbc3",
+        "tonalRamp": [
+          "#17211d",
+          "#2e3f38",
+          "#4c635a",
+          "#708a7f",
+          "#95aea4",
+          "#b8cbc3",
+          "#d7e3de",
+          "#eef4f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Full-width hero headline and pinned build process stage headlines."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary H2 section headlines across light and dark grounds."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, project headings, client names, and credential headers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI descriptions, dossier breakdowns, FAQs, and form copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Monospace coordinates, tabular counters, index codes, and credential IDs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rising-sheet",
+        "value": "0 -24px 56px rgba(8, 17, 14, 0.32)",
+        "purpose": "Anchors the Work Showcase folio rising over the dark scroll process stage."
+      },
+      {
+        "name": "lightbox-modal",
+        "value": "0 24px 64px rgba(0, 0, 0, 0.5)",
+        "purpose": "Separates the Certiport inspection modal above its dark backdrop."
+      },
+      {
+        "name": "mobile-drawer",
+        "value": "0 18px 40px rgba(14, 26, 23, 0.16)",
+        "purpose": "Separates the slide-down mobile menu above hero content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Masked hero line rise, accordion icon rotation, and card transitions."
+      },
+      {
+        "name": "smooth-follow-decay",
+        "value": "0.86 per-frame exponential smoothing",
+        "purpose": "Single-rAF reversible scroll inertia on the 560vh desktop build process stage."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "stage",
+        "value": "960px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Citron Button",
+      "kind": "button",
+      "refersTo": "button-citron",
+      "description": "High-contrast primary CTA reserved for hero, process dock, scope planner, and inquiry submit.",
+      "html": "<button type=\"button\" class=\"ds-btn-citron\">Start a project</button>",
+      "css": ".ds-btn-citron { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border: 1.5px solid #0e1a17; border-radius: 6px; background: #c9f31d; color: #08110e; font-family: 'Golos Text', sans-serif; font-size: 15.5px; font-weight: 700; cursor: pointer; transition: background-color 0.18s ease, transform 0.12s ease; } .ds-btn-citron:hover { background: #d8fb47; } .ds-btn-citron:active { transform: translateY(1px); } .ds-btn-citron:focus-visible { outline: 3px solid #11573b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Obsidian Button",
+      "kind": "button",
+      "refersTo": "button-obsidian",
+      "description": "Solid dark action used in the sticky header and light-ground sections so Citron stays scarce.",
+      "html": "<button type=\"button\" class=\"ds-btn-obsidian\">Start a project</button>",
+      "css": ".ds-btn-obsidian { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border: 1.5px solid #0e1a17; border-radius: 6px; background: #0e1a17; color: #f4f5f0; font-family: 'Golos Text', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: background-color 0.18s ease, border-color 0.18s ease; } .ds-btn-obsidian:hover { background: #11573b; border-color: #11573b; } .ds-btn-obsidian:focus-visible { outline: 3px solid #11573b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Unified Segmented Indicator Rail",
+      "kind": "nav",
+      "refersTo": "index-rail-active",
+      "description": "Segmented switcher for capabilities, wireframe inspector, project filters, and scope options.",
+      "html": "<div class=\"ds-rail\" role=\"group\"><button type=\"button\" class=\"ds-rail-btn\" aria-pressed=\"true\"><span class=\"ds-dot\"></span>Frontend &amp; UI</button><button type=\"button\" class=\"ds-rail-btn\" aria-pressed=\"false\">Full-Stack &amp; AI</button></div>",
+      "css": ".ds-rail { display: inline-flex; gap: 4px; padding: 4px; border: 1.5px solid #0e1a17; border-radius: 7px; background: #ffffff; } .ds-rail-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 4px; background: transparent; color: #0e1a17; font-family: 'Golos Text', sans-serif; font-size: 14.5px; font-weight: 700; cursor: pointer; } .ds-rail-btn[aria-pressed='true'] { background: #0e1a17; color: #f4f5f0; } .ds-rail-btn[aria-pressed='false']:hover { background: #e5e8e2; } .ds-dot { width: 8px; height: 8px; border-radius: 2px; background: #c9f31d; }"
+    },
+    {
+      "name": "Exhibition Triage Card",
+      "kind": "card",
+      "refersTo": "specimen-card-light",
+      "description": "Hairline-bordered dual-audience triage button that inverts to Obsidian with a Citron arrow on hover.",
+      "html": "<button type=\"button\" class=\"ds-triage\"><span><strong>Website project</strong><small>Landing page, studio site, or redesign</small></span><span class=\"ds-triage-arrow\" aria-hidden=\"true\">&#8594;</span></button>",
+      "css": ".ds-triage { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 86px; width: 100%; max-width: 360px; padding: 16px 20px; border: 1.5px solid #0e1a17; border-radius: 6px; background: #ffffff; color: #0e1a17; text-align: left; font-family: 'Golos Text', sans-serif; cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease; } .ds-triage strong { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 700; } .ds-triage small { display: block; font-size: 13.5px; color: #384a44; margin-top: 4px; } .ds-triage-arrow { width: 32px; height: 32px; border-radius: 4px; background: #e5e8e2; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; } .ds-triage:hover { background: #0e1a17; color: #f4f5f0; } .ds-triage:hover small { color: #b8cbc3; } .ds-triage:hover .ds-triage-arrow { background: #c9f31d; color: #08110e; }"
+    },
+    {
+      "name": "Live Scope Readout Plate",
+      "kind": "custom",
+      "refersTo": "specimen-card-dark",
+      "description": "Chamber Pine architectural readout displaying live calculated working-day ranges and deliverables.",
+      "html": "<div class=\"ds-scope\"><div class=\"ds-scope-head\"><span>LIVE TIMELINE ESTIMATE</span><span class=\"ds-citron\">PLANNING RANGE ONLY</span></div><div class=\"ds-scope-num\">7 to 12 working days</div><p class=\"ds-scope-copy\">Estimated working days from kickoff to verified launch.</p></div>",
+      "css": ".ds-scope { padding: 28px; border-radius: 8px; border: 1px solid rgba(244,245,240,0.25); background: #152621; color: #f4f5f0; font-family: 'Golos Text', sans-serif; max-width: 460px; } .ds-scope-head { display: flex; justify-content: space-between; font-family: 'Azeret Mono', monospace; font-size: 11px; letter-spacing: 0.09em; color: #b8cbc3; padding-bottom: 14px; border-bottom: 1px solid rgba(244,245,240,0.18); } .ds-citron { color: #c9f31d; } .ds-scope-num { margin-top: 18px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800; line-height: 1; color: #c9f31d; font-variant-numeric: tabular-nums; } .ds-scope-copy { margin: 10px 0 0; font-size: 14.5px; color: #b8cbc3; }"
+    },
+    {
+      "name": "Inquiry Form Field",
+      "kind": "input",
+      "refersTo": "specimen-card-light",
+      "description": "Accessible form input with visible label, 48px touch height, and high-contrast emerald focus ring.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">Name</label><input id=\"ds-name\" type=\"text\" placeholder=\"Your name\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; max-width: 360px; font-family: 'Golos Text', sans-serif; } .ds-field label { font-size: 15px; font-weight: 700; color: #0e1a17; } .ds-field input { min-height: 48px; padding: 0 14px; border-radius: 5px; border: 1px solid #6e7d76; background: #ffffff; color: #0e1a17; font-size: 16px; } .ds-field input:focus-visible { outline: 3px solid #11573b; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Obsidian & Citron Exhibition Monograph",
+    "overview": "This portfolio presents web engineering and UI craft as an architectural exhibition catalog rather than a marketing template or generic dark-neon developer showcase. Cool mineral plaster and cast-ash surfaces carry crisp hairline grids, framing live client builds, portrait plates, and verifiable credentials with gallery calm while deep obsidian pine bands anchor the reversible scroll-driven build process, live timeline planner, and inquiry composer.\n\nEvery surface rejects both generic AI dark-purple defaults and the discarded RidgeLine reference palette (warm cream, steel slate, safety orange, diagonal hero cuts, circular contractor stamps, and roof-peak dividers). Instead, a single electric citron accent marks primary actions and live scroll telemetry on dark grounds, stepping down to deep forest emerald on light plaster so every state remains AAA-legible in daylight.",
+    "keyCharacteristics": [
+      "Architectural gallery surfaces alternating between Cool Gallery Plaster (#f4f5f0), Cast Ash (#e5e8e2), and Deep Obsidian Pine (#0e1a17).",
+      "Sculptural Bricolage Grotesque display type paired with crisp Golos Text UI prose and Azeret Mono specimen indices and coordinates.",
+      "Precision hairline framing with + corner registration ticks, unified segmented indicator rails, and a rising folio sheet over the pinned 4-beat canvas stage.",
+      "Reversible scroll-scrubbed canvas choreography with complete static degradation under prefers-reduced-motion: reduce."
+    ],
+    "rules": [
+      {
+        "name": "The Polarity Split Rule",
+        "body": "Electric Citron belongs only on Obsidian grounds or dark-ink bordered buttons; on light Plaster or Ash surfaces, text accents always switch to Deep Emerald so no yellow-on-light contrast failure ever appears.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Focal Accent Rule",
+        "body": "Header navigation buttons stay solid Obsidian (btn-obsidian) so Electric Citron remains unmistakable on the Hero, Process Dock, Scope Planner, and Inquiry actions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Frosted Surface Rule",
+        "body": "Only the Beat 04 Build Telemetry Card uses backdrop-filter: blur(12px) over the live architectural canvas; headers, modals, and all other cards stay opaque and crisp.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Electric Citron (#c9f31d) strictly on Obsidian dark grounds or bordered Citron primary CTAs, switching light-ground text accents to Deep Emerald (#11573b).",
+      "Do keep all section headings clean of eyebrow or kicker badges above <h1> and <h2>.",
+      "Do preserve scroll-padding-top: 92px and sticky process stage top offset (78px) so fixed chrome never obscures headings or Skip process.",
+      "Do keep every interactive control at >= 44px tap height with native semantics, cursor: pointer, visible :focus-visible rings, and full prefers-reduced-motion: reduce fallbacks.",
+      "Do use <wbr /> before @ on long email links so narrow 390px viewports never split top-level domains."
+    ],
+    "donts": [
+      "Don't reintroduce RidgeLine's discarded palette (#172e3d, #ff792f, #faf9f4), fonts (Barlow Condensed, DM Sans), diagonal clip-path cuts, or circular stamp seals into the portfolio shell.",
+      "Don't use em dashes, decorative emojis, fabricated stats, fake client testimonials, or invented fixed pricing tables anywhere in UI copy.",
+      "Don't spread backdrop blur across multiple panels or add drop shadows to flat bordered cards.",
+      "Don't use font sizes below 11px or display tracking tighter than -0.04em."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "1b3a2057b67e79321d4558adefc74f53e2a90dd2f0bd130ea7929afdf59d5a59"
+  }
+}
